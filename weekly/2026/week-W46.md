@@ -10,7 +10,7 @@
 
 **詳細**: 1M コンテキスト・出力 128k・adaptive thinking 常時オンで、fast mode は $16 / $80。30日のデータ保持が必須で ZDR では使えない。
 
-- API の破壊的変更: prefix check が全アカウントに掛かる。5.2 の thinking block は 5.2 / Mythos 5.2 しか読まない。`computer_20251124` は 400 になる。advisor は 5.2 / Mythos 5.2 だけを受ける。Claude Code・claude.ai・Managed Agents・Agent SDK 経由なら影響はない
+- API の破壊的変更: prefix check が全アカウントに掛かる。5.2 の thinking block は 5.2 / Mythos 5.2 しか読まない。`computer_20251124` は Amazon Bedrock 以外で 400 になる。advisor は 5.2 / Mythos 5.2 だけを受ける。Claude Code・claude.ai・Managed Agents・Agent SDK 経由なら影響はない
 - Claude Code 2.1.321: Pro / Max では保存済みの 5.1 の選択がすぐ `fable` に移る。戻すには `/model claude-fable-5-1`
 - GitHub Copilot: Business / Enterprise は管理者がポリシーを入れるまで使えず、入れると Anthropic のデータ保持に同意したことになる。審査を通った企業の ZDR 例外は 12/31 で終わり、以後は Enterprise Frontier Safeguards が要る
 - Microsoft: Cowork と Copilot Studio の対象ユーザーに展開を始めたが、Learn のモデル表は 11/15 時点で 5.1 のまま
@@ -180,7 +180,7 @@
 ### Google — [master][industry]
 - Gemini Decisions API（11/11）: 文章を生成せず候補を1回の forward pass で採点する `gemini-decision-1` を、入力 $0.10 / 出力無料で出した。質問の型は `noul`・`choice`・`score` で、OpenAI の Decisions API と同価格
 - Gemini 4 Hydrogen（11/12）: Google 検索に全ユーザー向けに入り、API でも $1.50 / $7.50 で使える。thinking level は4段階
-- Gemini Live / TTS の preview 4モデルは 11/17 に停止する。公式ページは検索インデックスでのみ確認でき、`aistudio.google.com` への転送先には週を通じて届かなかった
+- Gemini Live / TTS の preview は 11/17 には止まらない（11/23 訂正）。一次の deprecations 表では TTS preview 3種が 12/18、`gemini-2.5-flash-native-audio-preview-12-2025` が 2027-03-31 に止まり、`gemini-3.1-flash-live-preview` は停止日未発表である。週のあいだは `aistudio.google.com` への転送先に届かず、検索インデックスで 11/17 と読んでいた
 - Gmail の AI Overview と Help me write が 18歳以上の全 Workspace ユーザーに広がった（既定オン）。Antigravity にはクラウドで働き続けるリモートエージェントが付いた（AI Pro / Ultra の個人アカウント）
 - https://blog.google/innovation-and-ai/technology/developers-tools/gemini-decisions-api/
 - https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/
@@ -209,7 +209,7 @@
 ## 来週の注目予定
 
 - **11/16**: Copilot から Claude Opus 4.8 / Opus 5 / GPT-5.6 Terra を廃止。Fable 5.2 ローンチ特典の Pro / Team 標準席の枠が 23:59 PT に終了。Opus 4.6・Opus 4.5・Sonnet 4.5・Haiku 4.5 に透かし。2回目の `pull_request_target` 試験ブロック。Cowork / Autopilot の Engage プラグインが GA（MC1530609）。Workforce Intelligence プラグインが Frontier でプレビュー（MC1552389）
-- **11/17**: Gemini API の Live / TTS preview 4モデルが停止（5本目は未確定）。Plugin Catalog が公開。Intelligent call delegation が従量課金のパブリックプレビューへ（MC1537490）。Claude for Manufacturing の技術ウェビナー
+- **11/17**: Gemini API の Live / TTS preview はこの日には止まらない（11/23 訂正: TTS preview 3種は 12/18、ネイティブ音声 preview は 2027-03-31、Live preview は停止日未発表）。Plugin Catalog が公開。Intelligent call delegation が従量課金のパブリックプレビューへ（MC1537490）。Claude for Manufacturing の技術ウェビナー
 - **11/17〜20**: Microsoft Ignite
 - **11/18**: Anthropic の IPO 価格決定（報道ベース・翌 11/19 に取引開始の見込み）。MODS の Workforce Insights エンドポイントが退役（MC1542066）
 - **11/19**: Claude Enterprise で Claude Data が既定オン
@@ -227,8 +227,8 @@
 ## 改善メモ
 
 - 3リポとも新規提案なし。継続: B-036 DeepSeek 登録（12回目）、B-037 Meta 登録（12回目）、B-040 セキュリティ開示の定点（17回）、B-080 Cowork の Learn URL 差し替え（18回目）、B-081 モデル表の題名（13回目。Copilot Studio docset は 11/12 の一括改訂で「GitHub Copilot harness」表記が消え、`manage-usage-github-copilot-harness` は新名へ 301）、B-088 Gemini API Changelog の URL 差し替え（12回目）
-- 障害: industry で `pasqualepillitteri.it`・`www.investing.com`（11/9）、`www.notion.com`・`thehackernews.com`・`www.theregister.com`（11/11）がゲートウェイ拒否になった。`aistudio.google.com` は13日連続で届かず、Gemini の 11/17 停止と 12/1 値上げは一次未確認のまま
+- 障害: industry で `pasqualepillitteri.it`・`www.investing.com`（11/9）、`www.notion.com`・`thehackernews.com`・`www.theregister.com`（11/11）がゲートウェイ拒否になった。`aistudio.google.com` は13日連続で届かず、Gemini の停止日と 12/1 値上げは一次未確認のまま（停止日は 11/23 に一次で確認し、11/17 に止まるモデルは無い）
 - 矛盾: Partner Center 11月ページの Purview Data Governance 退役の節が 11/11 に消え 11/12 に戻った（copilot）。B-083 に実例として記録済み。Message Center と Purview Learn には本日も告知が無い
-- 矛盾: Fable 5.2 の `computer_20251124` について、master は「宣言すると 400」、industry は「Bedrock 以外で 400」と書く。what's new ページの原文で Bedrock の例外を確認する必要がある
+- 矛盾: Fable 5.2 の `computer_20251124` について、master は「宣言すると 400」、industry は「Bedrock 以外で 400」と書く。what's new ページの原文は「Bedrock 以外で 400」で、industry の記載が正しい（11/23 確認）
 - 一次未確認: ChatGPT Wallet・Daybreak 2製品（`openai.com` 403）、Gemini 4 Carbon の導入価格と終了日、ChatGPT Pro の倍率、Opus 5.5 の推論低下の指摘（反証もあり）
 - master のリリースノート 11/9 の項目数が8から10に増えた。Dreams 対応が後から追加されたのか数え漏れかは区別できない
