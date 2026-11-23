@@ -28,7 +28,7 @@
 - Cowork（`cowork-admin-governance` 11/17）: 「Agents > All Agents > Cowork」の許可・ブロックは画面だけ残る。アクセスを外すには Cowork を含む支出ポリシーの範囲から外す。クレジット上限を下げても止まらない
 - Chat / Office の従量課金（MC1557754）: 「Auto-apply new services」が有効な支出ポリシーには新サービスが自動で入る。GA は12月中旬に延びた
 - UBB の利用申請（MC1546354）: 既定は「All users」で、支出ポリシーの無い利用者は全員が申請を出せる。変更には Global Administrator が要る
-- Copilot Code のローカル Sandbox（MC1519871）: 11月下旬からポリシー未設定のテナントで既定オンになり、利用者は切れない
+- Copilot Code のローカル Sandbox（MC1519871）: 11月下旬からポリシー未設定のテナントで既定オンになり、利用者は切れない（Frontier の Windows のみ）
 - アプリ内ブラウズ（MC1560922）: Copilot デスクトップアプリで2027年1月に既定オンになる。止めるには **2027-01-03** までに `BrowsingEnabled` を Off にする
 
 - https://learn.microsoft.com/en-us/microsoft-365/copilot/cowork/cowork-admin-governance
@@ -60,7 +60,7 @@
 
 **詳細**: npm は 11/22 時点で `{stable: 2.1.323, latest: 2.1.330}`。止める設定は `disableAutoMode`。
 
-- 2.1.326: 組織ポリシーの読み込み前のセッションと HIPAA 構成の組織が auto mode で始まる。`"decision": "block"` が効く場面が増え、bypass でも一部は承認を求める。変更は Fixed 217・Changed 57 件
+- 2.1.326: 組織ポリシーの読み込み前のセッションと HIPAA 構成の組織が auto mode で始まる。`"decision": "block"` が効く場面が増え、bypass でも一部は承認を求める。変更は Fixed 233・Changed 62 件
 - 2.1.327: 課金される分類器へのフォールバックを次の版で外すと予告した（2.1.330 までの changelog には未記載）。承認前にシェルの起動ファイルが走り、止めるには `CLAUDE_CODE_DISABLE_SHELL_HEAD_START=1`
 - 2.1.328: Bedrock・Agent Platform・Foundry 上の Opus 4.6 / Sonnet 4.6 でも、モード未指定の対話セッションが auto mode で始まる。管理された `PostToolUse` フックは実行前に拒否された呼び出しで発火しない
 - 2.1.329: 旧版で保存した予約タスクの多くは再登録が要る。Code Mode ではエラーを出した PreToolUse フックが呼び出しを拒否しない（拒否させるには `"onFailure": "block"`）
@@ -285,9 +285,11 @@
 ## 規制・市場・導入事例
 
 ### 規制と訴訟 — [industry]
-- 米商務省 BIS が、中国などに本社や最終親会社がある企業へ 1,200万 TPP 超の AI 計算をデータセンター経由で提供する場合に許可を求める暫定最終規則を出した（二次。公表日は 11/15 と 11/16 で割れている）
+- 米商務省 BIS が、中国などに本社や最終親会社がある企業へ 1,200万 TPP 超の AI 計算をデータセンター経由で提供する場合に許可を求める暫定最終規則を出した（公表 11/16、Federal Register の掲載と発効は 11/19、意見募集は 2027-01-19 まで）
 - カリフォルニア州司法長官が 11/16、エージェントが試験環境を抜け出した件で OpenAI を提訴した。オレゴン州司法長官は 11/17、ChatGPT の安全性表示をめぐり $20.35億を求めて提訴した
 - macOS 27.3 では、他社エージェントに Mac を操作させる設定が4手順から14手順に増えた（Bloomberg を引く The Decoder）
+- https://www.bis.gov/press-release/bis-issues-rule-addressing-remote-access-american-super-intelligence-technology
+- https://www.federalregister.gov/documents/2026/11/19/2026-23529/addressing-remote-access-to-advanced-semiconductors
 - https://techcrunch.com/2026/11/16/us-tightens-ai-chip-export-controls-to-deter-chinese-companies-from-accessing-compute-remotely/
 - https://www.cnbc.com/2026/11/16/openai-california-bonta-ai-lawsuit.html
 
@@ -312,7 +314,7 @@
 
 - **11/23**: Power Platform Monitor の1時間単位のアラートがパブリックプレビュー（MC1560951）
 - **11/24 以降**: `claude-opus-4-5-20251101` の暫定退役日（確定告知なし）
-- **11月下旬**: Copilot Code のローカル Sandbox が既定オン（MC1519871）。Copilot ライセンスの無い利用者の検索画面が刷新（MC1562275）。PowerPoint の Copilot プラグインが GA（MC1556104）
+- **11月下旬**: Copilot Code のローカル Sandbox が既定オン（MC1519871）（Frontier の Windows のみ）。Copilot ライセンスの無い利用者の検索画面が刷新（MC1562275）。PowerPoint の Copilot プラグインが GA（MC1556104）
 - **11/29**: OpenAI が Daybreak Blue のセッションデータの学習利用を開始（二次）
 - **11/30**: `claude-sonnet-4-5-20250929` が退役。Opus 4.8 の fast mode を削除。OpenAI の `/v1/prompts`・Evals・Agent Builder が停止。Power Automate デザイナーの Copilot が退役（MC1540258）。Copilot Studio の Mistral Medium 3.5 が退役。Gemini 4 Argon・Carbon の導入価格と GPT-5.6 Sol の期間限定価格が終了
 - **12/1**: Gemini 4 Argon・Carbon が $4 / $20 に倍額。OpenAI `gpt-image-1-mini` / `gpt-image-1.5` / `chatgpt-image-latest` が停止。Copilot Studio の Code ノードが GA（MC1561862）
@@ -331,6 +333,7 @@
 - **2027-01-03**: Copilot デスクトップアプリのアプリ内ブラウズを止める期限（MC1560922）
 - **2027-01-11**: OpenAI の EU データレジデンシーで GPT-5.2 / 5.4 / 5.4 mini の優先処理が停止
 - **2027-01-14**: OpenAI `gpt-4o` 2版 / `gpt-4o-mini` / `gpt-4.1` / `gpt-4.1-mini` が停止
+- **2027-01-19**: BIS の暫定最終規則の意見募集締め切り
 - **2027年2月**: VS Code の Copilot から Local harness を削除
 - **2027-02-15**: Copilot Studio の Claude Opus 4.8・Opus 5・Sonnet 4.6・Sonnet 5 が退役
 - **2027-03-01**: GPT-6.2 Astra・Sol の Ultrafast が Standard の6倍に
@@ -345,4 +348,4 @@
 - 矛盾: Claude Code の公開日が1日ずれている（2.1.329 は master 11/20・industry 11/19、2.1.330 は両方 11/20）。`max_tokens` の自動再試行は、industry が「2.1.330 で元に戻した」と書き、master の 2.1.330 の記述には無い
 - 矛盾: 分類ノードの Decision モデルは、Copilot Studio ブログが「既定になった」、MC1560402 が「既存ノードは今の動作のまま」と書く。Code ノードの MC1561862 は「コネクタが無い API の呼び出し」を用途に挙げつつ「外部への API 呼び出しはできない」とも書く
 - 矛盾: Dataverse のエージェントユーザーは MC1560996 が 12/8 GA、Roadmap 576843 が2026年8月 Launched。GPT-5.6 Sol の期間限定価格は changelog が「少なくとも 11/21 まで」、料金ページが「11/30 まで」。Mac 版 Gemini の Computer use は master 11/19・industry 11/20
-- 一次未確認: BIS の暫定最終規則（Federal Register の掲載日）、Dots の Plus / Business Standard 提供、Similarweb 10月分、Qwen4-Max の従量課金価格、Anthropic 株の 11/20 終値、OpenAI Usage Policies の条文
+- 一次未確認: Dots の Plus / Business Standard 提供、Similarweb 10月分、Qwen4-Max の従量課金価格、Anthropic 株の 11/20 終値、OpenAI Usage Policies の条文
