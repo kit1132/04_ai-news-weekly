@@ -255,7 +255,7 @@
 - Mac 版 Gemini アプリで Computer use が始まった。対象は米国の英語・AI Plus / Pro / Ultra の個人アカウント
 - Workspace では Apps Script の Gemini サイドパネルと Drive の AI 分類が GA になり、Workspace Studio が US / EU のデータリージョンに対応した
 - Antigravity に複数エージェントを並列で動かす `/swarm` が加わった
-- Gemini API changelog は転送先の `aistudio.google.com` に届かないままで、11/17 予定だった Live / TTS preview の停止は一次で確かめられない
+- Gemini API changelog は転送先の `aistudio.google.com` に届かないままで、Live / TTS preview の停止日は一次で確かめられない（11/23 訂正: 一次の deprecations 表では 11/17 に止まるモデルは無く、TTS preview 3種は 12/18 に止まる）
 - https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-tool-retrieval/
 - https://gemini.google/release-notes/
 
