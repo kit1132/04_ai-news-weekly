@@ -39,7 +39,7 @@
 
 ### 3. OpenAI が Codex から GPT-5.6 Sol / Terra を外し、現行の音声モデルにも削除日を付けた — 5.6 系での再現は 12/22 までになり、`gpt-realtime-2` は半年で移行が要る
 
-**要点**: OpenAI が Codex から GPT-5.6 Sol / Terra を外し、12/23 から既存スレッドも後継に移す。現行の `gpt-realtime-2` と `gpt-live-1` は 2027-06-01 に API から消える。
+**要点**: OpenAI が Codex から GPT-5.6 Sol / Terra を外し、12/23 から既存スレッドも後継に移す。`gpt-realtime-2` と `gpt-live-1` は 2027-06-01 に削除される。
 
 **詳細**: Codex の変更は 12/2 の changelog、音声モデルは 12/1 付の廃止ページの告知による（industry が 12/4 に行単位の突き合わせで検知した）。
 
