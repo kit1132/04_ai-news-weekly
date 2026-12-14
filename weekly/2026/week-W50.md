@@ -127,7 +127,7 @@
   - Owner がワークスペースをペアリングし、支出上限を決めて有効にする。ゲストと Slack Connect のチャンネルは管理者が有効にするまでオフ
   - ZDR・顧客管理の暗号鍵・HIPAA 構成の組織では使えない。6月のベータ以降、週に2万以上の組織が使っている
   - 12/7 には、Slack から GitHub リポジトリを読み取り専用で質問させる設定も加わった
-  - https://claude.com/changelog/claude-tag-is-generally-available
+  - https://claude.com/changelog/claude-tag-in-slack-is-generally-available
 - Anthropic が 12/10、**Claude Duet** の待機リストを外し、Pro / Max / Ultra / Team で使えるようにした。利用は Claude と Claude Code と同じ上限から差し引かれ、重い作業ほど多く消費する
   - 既定のモデルは Opus 5.5 で、専用のクラウドのコンピューターとブラウザを持ち、不在中も作業する。支払いや削除は承認が要る
   - 150か国以上で使え、EEA・英国・スイスは未提供。Enterprise は営業経由の非公開ベータ
@@ -195,7 +195,7 @@
 ### GitHub Copilot の changelog（12/2〜12/12 の未掲載分） — [master]
 
 - GitHub は Copilot Business / Enterprise の targeted organization model rules を **2027-01-12** に削除し、残るルールを組織ごとのモデル設定へ自動で移す（12/1 告知）。enterprise がそのモデルを無効にしている場合、ほかの組織では Disabled になる
-  - https://blog.github.com/changelog/2026-12-01-targeted-organization-model-rules-are-closing-down/
+  - https://blog.github.com/changelog/2026-12-01-deprecation-of-org-model-targeting-rules-preview/
 - GitHub が 12/11、GPT-6.3 Astra を Copilot Pro+ / Max / Business / Enterprise で GA にした。管理者が global default を切っていなければ、新しいモデルは自動で有効になる
 - GitHub が 12/10〜12/12、開発の手順が変わる2機能を public preview にした
   - Programmatic tool calling（既定オフ）: モデルが短い JavaScript を書き、`run_program` でツール呼び出しをまとめて実行する
