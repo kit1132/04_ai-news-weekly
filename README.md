@@ -1,10 +1,10 @@
 # AI News Weekly Digest
 
-3 リポ横断の AI ニュースを毎週月曜に集約し、日本語週次ダイジェストとして配信するシステム。
+3 リポ横断の AI ニュースを毎週月曜に前週分として集約し、日本語週次ダイジェストとして配信するシステム。
 
 ## 仕組み
 
-- Claude Code on the web の Routines で毎週月曜 3:00 (JST) に実行
+- Claude Code on the web の Routines で毎朝 8:00 (JST) に実行（月曜に前週分を生成。火〜日の回はスキップ）
 - 入力 3 リポの `digests/{YYYY}/{MM}/ai-news-YYYY-MM-DD.md` 直近 7 日分を読み取り
 - カテゴリ別に統合・重複排除した Markdown 週次ダイジェストを `weekly/YYYY/week-WNN.md`（NN は ISO 週番号）に生成
 - `main` に直接 push する（feature ブランチ・PR は作らない）
@@ -31,7 +31,7 @@
 1. このリポジトリを Fork、または直接利用
 2. GitHub Pages を有効化（Settings > Pages > Source: `main`, `/ (root)`）
 3. Claude Code on the web で Routines を作成（詳細は `CLAUDE.md`）
-   - Schedule: Weekly / Monday / 03:00 JST（cron `0 18 * * 0` UTC = 日曜 18:00 UTC）
+   - Schedule: Daily / 08:00 JST（cron `0 23 * * *` UTC）。月曜の回で前週分を生成し、火〜日の回はスキップ
    - Repositories: `kit1132/01_ai-news-master`, `02_ai-news-copilot`, `03_ai-news-industry`, `04_ai-news-weekly` の 4 つすべて
    - Primary: `kit1132/04_ai-news-weekly`
    - Prompt: `CLAUDE.md に従って週次ダイジェストを生成し、main に直接 push してください。`
