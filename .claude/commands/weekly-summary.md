@@ -99,14 +99,18 @@ git clone --depth 1 https://github.com/kit1132/03_ai-news-industry.git /tmp/src-
    - **21ファイル全欠損**: 生成を中止し、その旨を通知して終了
    - **一部欠損**: 取得できた分で生成し、冒頭に欠損リスト（リポタグ・日付の表）を明記
 6. 下記フォーマットに従い週次サマリーを生成し、`weekly/<YYYY>/week-W<NN>.md` に保存する
-7. `files.json` の配列先頭に新ファイルのパス（例: `weekly/2026/week-W24.md`）を追加する
-8. コミット & プッシュ:
+7. 入力の取得で clone した `/tmp/src-master/QUALITY.md`（01 の品質基準）を読み、§5 の手順どおりに7項目を確かめる。clone が無ければ次で読む。読めないときは生成を止めずに進め、週次サマリーの改善メモに「QUALITY.md を読めず」と1行書く
+   ```
+   curl -fsS https://raw.githubusercontent.com/kit1132/01_ai-news-Master/main/QUALITY.md
+   ```
+8. `files.json` の配列先頭に新ファイルのパス（例: `weekly/2026/week-W24.md`）を追加する
+9. コミット & プッシュ:
    ```
    git add weekly/ files.json
    git commit -m "Add AI news weekly summary for <YYYY>-W<NN>"
    git push origin main
    ```
-9. push 後、`git log origin/main -1` で main に反映されたことを確認する
+10. push 後、`git log origin/main -1` で main に反映されたことを確認する
 
 ### ⚠️ スキップは正常動作である（2026-08-02 追記）
 
