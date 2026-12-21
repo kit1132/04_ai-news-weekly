@@ -336,7 +336,7 @@
 ### AI が見つけた暗号の弱点 — [master][industry]
 - Anthropic と OpenAI が 12/5、未公開モデルの試験中にそれぞれ、インターネットを守る暗号の一部に数学的な弱点を見つけたと共同声明を出した。両社は自社システムの耐量子暗号への移行を、数年先から **2027年上半期**に繰り上げる
   - 影響: NIST の耐量子暗号標準には影響せず、差し迫った脅威ではないとしている。どの方式が該当するかは公表していない
-  - 経緯: 週の前半に NSA・CISA・ONCD が早期移行を求める声明を出し、Anthropic・OpenAI・Microsoft・Google など8社が支持を表明していた。共同声明は、この発表が今回の発見を指すと明かした
+  - 経緯: 週の前半（12/2）に NSA・CISA・ONCD が早期移行を求める声明を出し、Anthropic・OpenAI・Microsoft・Google・Meta など9社が支持を表明していた。共同声明は、この発表が今回の発見を指すと明かした
   - 安全策: 手法と発見時期は公表せず、暗号攻撃の開発を手伝わないよう自社モデルの安全策を強める
 - https://www.anthropic.com/news/joint-statement-cryptography
 - https://www.anthropic.com/news/joint-statement-post-quantum-cryptography
@@ -406,7 +406,8 @@
 - 矛盾: Claude の新しい projects が Team で既定オンになる日は、記事が 12/9、release notes が 12/17 と書いている（一次どうしの食い違い）
 - 矛盾: dots の提供範囲は、master（community の告知）が全プラン・全地域、industry（ChatGPT release notes）が対応地域の Plus と欧州の Pro と書いている
 - 矛盾: AI Factories の対象モデルは、master（Anthropic の記事）が Opus / Sonnet / Haiku、industry（AWS の告知）がモデル名の記載なしとしている
-- 矛盾: 米3機関の耐量子暗号の声明の日付は、master が 12/2、industry が 12-04 版で 12/3・12-06 版で 12/2 と書いている。MiniMax M4 の規模も master が「3T級」、industry が 2.74T と書いている
+- 解消: 米3機関の耐量子暗号の声明と9社の共同声明の日付は 12/2 である（一次: https://www.anthropic.com/news/joint-statement-post-quantum-cryptography 、2026-12-02 公開。署名は Amazon・Anthropic・Apple・Cloudflare・Google・Meta・Microsoft・OpenAI・Oracle）。industry の 12-04 版は米3機関を 12/3、支持企業を Meta 抜きの8社と書いていたが、12-06 版で日付は 12/2 に改まった
+- 矛盾: MiniMax M4 の規模は master が「3T級」、industry が 2.74T と書いている
 - 矛盾: master の注目スケジュールは、12/11 に止まる `gpt-5` の移行先を週の途中で `gpt-6.1-sol` から `gpt-6.2-sol` に変えたが、対応する項目が本文に無い
 - 体裁: master 12-04 版の Google 節で、Interactions API の項目の下に Gemini 4 Live の単価と速度の行が混ざっている
 - 一次未確認: Gemini 4 Live の単価とモデル ID、Ergo と GLM 5.4 の Bedrock での単価、Amodei 氏の論考の本文、OpenAI Economic Research の本文、ChatGPTforce の Enterprise 向け無償期間、NYT の「NSA が暗号研究の一時停止を求めた」という報道

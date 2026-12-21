@@ -26,7 +26,7 @@
 - 利用枠: Standard（無料・現行開発者の99%超）と Scaled の2段。Scaled は **2027-04-01** から日次無料枠の超過分を課金する。Standard の上限を超えるプロジェクトは、「組織内専用」か Scaled を指定しないと 4/1 に上限へ戻される
 - 管理: Admin console の Security > API Controls で外部 AI ツールのアクセス、機微な操作の人の確認、エージェントの監査ログを扱う。OAuth クライアントに `is_agentic` を付けて名乗らせる
 
-- http://workspaceupdates.googleblog.com/2026/11/mcp-servers-cli-standardized-usage-tiers-now-available.html
+- https://workspaceupdates.googleblog.com/2026/11/mcp-servers-cli-standardized-usage-tiers-now-available.html
 - https://cloud.google.com/blog/products/identity-security/deploying-agents-safely-in-your-enterprise
 
 ### 3. Anthropic が Claude Opus 4.5 の退役日を 2027-01-22 に確定し、同日に EFS をベータで出した — Opus 4.5 を名指しするコードは60日以内に移し、保持必須の上位モデルを ZDR 相当で使う道ができた
